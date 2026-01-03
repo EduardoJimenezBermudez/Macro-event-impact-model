@@ -1,0 +1,34 @@
+Starting detailed pipeline test...
+Working directory: C:\Users\eduji\.gemini\antigravity\scratch\macro_event_model
+
+Loaded 3 events
+
+Processing: FOMC Interest Rate Decision
+Date: 2024-03-20 18:00:00+00:00
+
+Fetching data...
+[CACHE] Loading data from cache: EURUSD_X_20240219_180000_20240419_180000_1d.csv
+[CACHE] Loading data from cache: _GSPC_20240219_180000_20240419_180000_1d.csv
+Asset: 45 rows, Benchmark: 43 rows
+
+Calculating returns...
+Calculating market model...
+Alpha: 0.000234, Beta: -0.028063
+
+Calculating abnormal returns...
+
+ERROR: No valid data in event window [2024-03-15 18:00:00+00:00, 2024-04-04 18:00:00+00:00]. Check that both asset and benchmark have data for this period.
+Traceback (most recent call last):
+  File "C:\Users\eduji\.gemini\antigravity\scratch\macro_event_model\test_detailed.py", line 74, in <module>
+    abnormal_returns = engine.get_abnormal_returns(
+        asset_df, benchmark_df, event.date,
+        beta_results['alpha'], beta_results['beta'],
+        7200, 21600
+    )
+  File "C:\Users\eduji\.gemini\antigravity\scratch\macro_event_model\src\analytics.py", line 212, in get_abnormal_returns
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: No valid data in event window [2024-03-15 18:00:00+00:00, 2024-04-04 18:00:00+00:00]. Check that both asset and benchmark have data for this period.
+
+Test complete.
